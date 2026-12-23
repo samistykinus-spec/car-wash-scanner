@@ -22,6 +22,8 @@ Requires Python 3.10+ with SQLite support.
 
 3. Open `http://127.0.0.1:8000`. The public home page is `/`, customer booking is `/book`, and admin sign-in is `/login`.
 
+WashFlow pages require the Python server for their API; static hosting such as GitHub Pages alone cannot provide sign-in, bookings, or visit records.
+
 Change the admin password with `python3 server.py change-password`; active sessions are then signed out. Run backend tests with `python3 -m unittest discover -s tests`.
 
 ## Included

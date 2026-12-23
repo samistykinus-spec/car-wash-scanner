@@ -382,7 +382,7 @@ class WashFlowHandler(SimpleHTTPRequestHandler):
                 return
             self.path = "/login.html"
         elif path not in {
-            "/styles.css", "/auth.css", "/app.js", "/auth.js",
+            "/styles.css", "/auth.css", "/app.js", "/api-client.js", "/auth.js",
             "/home.css", "/booking.css", "/home.js", "/booking.js",
             "/assets/hero-car.jpg",
             "/assets/ocr/tesseract.min.js", "/assets/ocr/worker.min.js",
@@ -416,7 +416,7 @@ class WashFlowHandler(SimpleHTTPRequestHandler):
                 return
             self.path = "/login.html"
         elif path not in {
-            "/styles.css", "/auth.css", "/app.js", "/auth.js",
+            "/styles.css", "/auth.css", "/app.js", "/api-client.js", "/auth.js",
             "/home.css", "/booking.css", "/home.js", "/booking.js",
             "/assets/hero-car.jpg",
             "/assets/ocr/tesseract.min.js", "/assets/ocr/worker.min.js",

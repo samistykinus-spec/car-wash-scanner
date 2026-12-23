@@ -117,6 +117,13 @@ class AdminServerTests(unittest.TestCase):
         status, _, _ = self.request("GET", "/assets/ocr/not-allowed.js")
         self.assertEqual(status, 404)
 
+    def test_api_client_script_is_served(self):
+        status, body, headers = self.request("GET", "/api-client.js")
+        self.assertEqual(status, 200)
+        self.assertIn(b"does not run the app API", body)
+        content_type = next(value for name, value in headers.items() if name.lower() == "content-type")
+        self.assertIn("javascript", content_type)
+
     def test_customer_can_request_booking_for_admin_review(self):
         content_headers = {"Content-Type": "application/json"}
         status, body, _ = self.request("GET", "/api/services")

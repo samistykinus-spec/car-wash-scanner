@@ -4,7 +4,7 @@ const serviceError = document.querySelector("#service-error");
 async function loadServices() {
   try {
     const response = await fetch("/api/services", { cache: "no-store" });
-    const result = await response.json();
+    const result = await window.readWashFlowApiResponse(response);
     if (!response.ok) throw new Error(result.error || "Could not load wash services.");
     serviceCards.replaceChildren();
 

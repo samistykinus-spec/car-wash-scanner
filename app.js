@@ -315,7 +315,7 @@ async function loadWorkspace() {
       window.location.assign("/login.html");
       return;
     }
-    const session = await sessionResponse.json();
+    const session = await window.readWashFlowApiResponse(sessionResponse);
     if (!sessionResponse.ok) throw new Error(session.error || "Could not verify admin session.");
     csrfToken = session.csrfToken;
     document.querySelector("#admin-name").textContent = session.username;
@@ -329,8 +329,8 @@ async function loadWorkspace() {
       return;
     }
     const [visitsResult, bookingsResult] = await Promise.all([
-      visitsResponse.json(),
-      bookingsResponse.json(),
+      window.readWashFlowApiResponse(visitsResponse),
+      window.readWashFlowApiResponse(bookingsResponse),
     ]);
     if (!visitsResponse.ok) throw new Error(visitsResult.error || "Could not load vehicle visits.");
     if (!bookingsResponse.ok) throw new Error(bookingsResult.error || "Could not load appointment requests.");
@@ -368,7 +368,7 @@ form.addEventListener("submit", async (event) => {
       window.location.assign("/login.html");
       return;
     }
-    const result = await response.json();
+    const result = await window.readWashFlowApiResponse(response);
     if (!response.ok) throw new Error(result.error || "Could not record this visit.");
     visits = result.visits;
     const eventName = result.action === "departure" ? "Departure" : "Arrival";
@@ -416,12 +416,12 @@ visitsBody.addEventListener("click", async (event) => {
       window.location.assign("/login");
       return;
     }
-    const result = await response.json();
+    const result = await window.readWashFlowApiResponse(response);
     if (!response.ok) {
       if (response.status === 409) {
         const freshResponse = await fetch("/api/visits", { cache: "no-store" });
         if (freshResponse.ok) {
-          visits = (await freshResponse.json()).visits;
+          visits = (await window.readWashFlowApiResponse(freshResponse)).visits;
           renderVisits();
           updateAction();
         }
@@ -458,7 +458,7 @@ bookingsBody.addEventListener("click", async (event) => {
       window.location.assign("/login");
       return;
     }
-    const result = await response.json();
+    const result = await window.readWashFlowApiResponse(response);
     if (!response.ok) throw new Error(result.error || "Could not update the booking.");
     bookings = result.bookings;
     renderBookings();
@@ -480,7 +480,7 @@ logoutButton.addEventListener("click", async () => {
       body: "{}",
     });
     if (!response.ok) {
-      const result = await response.json();
+      const result = await window.readWashFlowApiResponse(response);
       throw new Error(result.error || "Could not sign out.");
     }
     window.location.assign("/login");

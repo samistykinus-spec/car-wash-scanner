@@ -19,7 +19,7 @@ function setMinimumAppointmentTime() {
 async function loadBookingServices() {
   try {
     const response = await fetch("/api/services", { cache: "no-store" });
-    const result = await response.json();
+    const result = await window.readWashFlowApiResponse(response);
     if (!response.ok) throw new Error(result.error || "Could not load services.");
     serviceSelect.replaceChildren(new Option("Choose a wash service", ""));
     for (const service of result.services) {
@@ -56,7 +56,7 @@ bookingForm.addEventListener("submit", async (event) => {
         notes: formData.get("notes"),
       }),
     });
-    const result = await response.json();
+    const result = await window.readWashFlowApiResponse(response);
     if (!response.ok) throw new Error(result.error || "Could not send this appointment request.");
     document.querySelector("#success-name").textContent = result.booking.customerName;
     document.querySelector("#success-reference").textContent = result.booking.reference;

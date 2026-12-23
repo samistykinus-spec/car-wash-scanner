@@ -7,7 +7,7 @@ async function checkAdminSetup() {
   try {
     const response = await fetch("/api/status", { cache: "no-store" });
     if (!response.ok) throw new Error("Could not check admin setup.");
-    const status = await response.json();
+    const status = await window.readWashFlowApiResponse(response);
     setupHelp.hidden = status.adminConfigured;
     loginForm.hidden = !status.adminConfigured;
   } catch (error) {
@@ -30,7 +30,7 @@ loginForm.addEventListener("submit", async (event) => {
         password: formData.get("password"),
       }),
     });
-    const result = await response.json();
+    const result = await window.readWashFlowApiResponse(response);
     if (!response.ok) throw new Error(result.error || "Sign-in failed.");
     window.location.assign("/admin");
   } catch (error) {
