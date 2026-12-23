@@ -1,0 +1,44 @@
+.auth-page {
+  display: grid;
+  min-height: 100vh;
+  padding: 24px;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(205, 226, 251, .48), transparent 34%),
+    radial-gradient(ellipse at 88% 90%, rgba(225, 237, 251, .56), transparent 34%),
+    #f4f7fb;
+}
+
+.auth-card {
+  width: min(100%, 410px);
+  padding: 34px 38px 26px;
+  border: 1px solid #e3eaf3;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgba(37, 61, 43, .08);
+}
+
+.auth-brand { justify-content: center; padding: 0; }
+.auth-heading { margin: 35px 0 24px; text-align: center; }
+.auth-lock { display: grid; width: 43px; height: 43px; margin: 0 auto 15px; place-items: center; border-radius: 12px; color: #2878d1; background: #eaf3ff; }
+.auth-lock svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.auth-heading .eyebrow { margin-bottom: 6px; }
+.auth-heading h1 { margin-bottom: 5px; font-size: 23px; }
+.auth-subtitle { margin: 0; color: #8793a4; font-size: 11px; }
+#login-form label { display: block; margin: 0 0 6px; color: #46556b; font-size: 10px; font-weight: 700; }
+#login-form input { width: 100%; height: 39px; margin-bottom: 15px; padding: 0 11px; border: 1px solid #dfe7f0; border-radius: 6px; outline: 0; color: #25344a; background: #fff; font-size: 12px; }
+#login-form input:focus { border-color: #8bb9ec; box-shadow: 0 0 0 3px rgba(44, 119, 204, .1); }
+#login-form .button { width: 100%; height: 39px; margin-top: 2px; font-size: 11px; }
+.auth-message { min-height: 14px; margin: 8px 0 0; color: #b44646; font-size: 10px; text-align: center; }
+.setup-help { margin-top: 11px; padding: 12px; border: 1px solid #eee6d4; border-radius: 7px; color: #766b55; background: #fcfaf5; font-size: 10px; line-height: 1.55; }
+.setup-help[hidden] { display: none; }
+.setup-help strong, .setup-help span { display: block; }
+.setup-help strong { margin-bottom: 4px; }
+.setup-help code { padding: 2px 4px; border-radius: 3px; background: #f3efe5; font-size: 9px; }
+.auth-security { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 15px 0 0; color: #96a1b0; font-size: 9px; }
+.auth-security svg { width: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 480px) {
+  .auth-page { padding: 14px; }
+  .auth-card { padding: 29px 23px 22px; }
+}

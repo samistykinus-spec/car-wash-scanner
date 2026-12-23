@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>Admin sign in | WashFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+  </head>
+  <body class="auth-page">
+    <main class="auth-card">
+      <a class="brand auth-brand" href="/" aria-label="WashFlow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M7 19.5 9.2 13a3 3 0 0 1 2.8-2h8a3 3 0 0 1 2.8 2l2.2 6.5M5.5 19.5h21v6h-21zM9 25.5v2m14-2v2M10 15h12M9 22.5h.1m13.8 0h.1"/></svg>
+        </span>
+        <span class="brand-name">wash<span>flow</span></span>
+      </a>
+      <div class="auth-heading">
+        <span class="auth-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span>
+        <p class="eyebrow">ADMIN WORKSPACE</p>
+        <h1>Welcome back</h1>
+        <p class="auth-subtitle">Sign in to manage your vehicle log.</p>
+      </div>
+      <form id="login-form">
+        <label for="username">Admin username</label>
+        <input id="username" name="username" type="text" autocomplete="username" minlength="3" maxlength="64" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+        <button id="login-button" class="button button-primary" type="submit">Sign in</button>
+        <p id="login-message" class="auth-message" role="status" aria-live="polite"></p>
+      </form>
+      <div id="setup-help" class="setup-help" hidden>
+        <strong>Admin account not set up</strong>
+        <span>In the project terminal, run <code>python3 server.py create-admin</code>, then refresh this page.</span>
+      </div>
+      <p class="auth-security"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="8" width="10" height="7" rx="1.5"/><path d="M6.5 8V5.8a2.5 2.5 0 0 1 5 0V8"/></svg> Protected admin access</p>
+    </main>
+    <script src="auth.js"></script>
+  </body>
+</html>

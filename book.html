@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8f5">
+    <meta name="description" content="Request your next car wash appointment with WashFlow.">
+    <title>Request a wash | WashFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="booking.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-brand" href="/" aria-label="WashFlow home"><span class="site-brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 19.5 9.2 13a3 3 0 0 1 2.8-2h8a3 3 0 0 1 2.8 2l2.2 6.5M5.5 19.5h21v6h-21zM9 25.5v2m14-2v2M10 15h12"/></svg></span><span>wash<span>flow</span></span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/#services">Services</a><a class="nav-admin" href="/login">Admin sign in</a></nav>
+    </header>
+    <main class="booking-main">
+      <div class="booking-back"><a href="/">← Back to home</a></div>
+      <div class="booking-layout">
+        <section class="booking-intro">
+          <p class="eyebrow">LET'S GET YOU SCHEDULED</p>
+          <h1>Book a little<br><span>fresh start.</span></h1>
+          <p>Tell us what you need and choose a time that suits you. This sends a request to our team—we’ll contact you to confirm your appointment.</p>
+          <div class="booking-promise"><span>01</span><div><strong>Choose your service</strong><small>Pick the clean that feels right.</small></div></div>
+          <div class="booking-promise"><span>02</span><div><strong>Pick a time</strong><small>Let us know when you’d like to come.</small></div></div>
+          <div class="booking-promise"><span>03</span><div><strong>We’ll confirm with you</strong><small>Your request is pending until our team confirms it.</small></div></div>
+          <div class="booking-privacy"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="8" width="10" height="7" rx="1.5"/><path d="M6.5 8V5.8a2.5 2.5 0 0 1 5 0V8"/></svg>Your contact details are used only to follow up about this request.</div>
+        </section>
+        <section class="booking-card">
+          <div class="booking-card-heading"><span class="booking-step">APPOINTMENT REQUEST</span><h2>Tell us about your wash.</h2><p>Fields marked <span>*</span> are required.</p></div>
+          <form id="booking-form">
+            <div class="field-row">
+              <div class="field"><label for="customer-name">Your name <span>*</span></label><input id="customer-name" name="customerName" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Name" required></div>
+              <div class="field"><label for="phone">Phone number <span>*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="+254 7XX XXX XXX" required></div>
+            </div>
+            <div class="field"><label for="service">Wash service <span>*</span></label><select id="service" name="service" required><option value="">Loading services…</option></select></div>
+            <div class="field-row">
+              <div class="field"><label for="appointment-time">Preferred date &amp; time <span>*</span></label><input id="appointment-time" name="appointmentAt" type="datetime-local" required></div>
+              <div class="field"><label for="plate">Vehicle plate <small>Optional</small></label><input id="plate" name="plate" type="text" maxlength="12" placeholder="e.g. KCA 123A"></div>
+            </div>
+            <div class="field"><label for="notes">Anything we should know? <small>Optional</small></label><textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="Share a note about your vehicle or request"></textarea><span class="field-counter"><span id="notes-length">0</span>/500</span></div>
+            <label class="consent"><input name="consent" type="checkbox" required><span>I agree to be contacted about this appointment request.</span></label>
+            <button id="booking-submit" class="button button-green booking-submit" type="submit">Send appointment request <span aria-hidden="true">→</span></button>
+            <p id="booking-message" class="booking-message" role="status" aria-live="polite"></p>
+          </form>
+          <section id="booking-success" class="booking-success" hidden aria-live="polite">
+            <span class="success-check">✓</span><p class="eyebrow">REQUEST RECEIVED</p><h2>Thanks, <span id="success-name"></span>.</h2><p>Our team will contact you to confirm your requested time.</p><div class="reference-box"><span>YOUR REFERENCE</span><strong id="success-reference"></strong></div><a href="/" class="button button-green">Back to home</a>
+          </section>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="site-brand" href="/"><span class="site-brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 19.5 9.2 13a3 3 0 0 1 2.8-2h8a3 3 0 0 1 2.8 2l2.2 6.5M5.5 19.5h21v6h-21zM9 25.5v2m14-2v2M10 15h12"/></svg></span><span>wash<span>flow</span></span></a><span>Good care for the miles ahead.</span><a href="/login">Staff sign in</a></footer>
+    <script src="booking.js"></script>
+  </body>
+</html>

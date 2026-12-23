@@ -1,0 +1,6 @@
+__pycache__/
+node_modules/
+*.py[cod]
+washflow.sqlite3
+washflow.sqlite3-shm
+washflow.sqlite3-wal

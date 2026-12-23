@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fc">
+    <meta name="description" content="Choose a car wash service and request a convenient appointment with WashFlow.">
+    <title>WashFlow | A better wash day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-brand" href="/" aria-label="WashFlow home">
+        <span class="site-brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 19.5 9.2 13a3 3 0 0 1 2.8-2h8a3 3 0 0 1 2.8 2l2.2 6.5M5.5 19.5h21v6h-21zM9 25.5v2m14-2v2M10 15h12"/></svg></span>
+        <span>wash<span>flow</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a class="nav-admin" href="/login">Admin sign in</a>
+        <a class="button button-green nav-book" href="/book">Book a wash <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-mark"></span> A LITTLE CARE GOES A LONG WAY</div>
+          <h1>Make time for<br>a <span>cleaner ride.</span></h1>
+          <p>Choose your wash and request a convenient time. We’ll confirm your visit.</p>
+          <div class="hero-actions">
+            <a class="button button-green button-large" href="/book">Book a wash <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-note"><span class="note-check">✓</span> Quick request <i></i> Team-confirmed</div>
+        </div>
+        <div class="hero-art">
+          <img class="hero-car" src="/assets/hero-car.jpg" alt="Blue car in a sunlit landscape" fetchpriority="high">
+        </div>
+      </section>
+
+      <section id="services" class="services-section section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">A CLEAN FOR EVERY KIND OF DAY</p><h2>Find your kind of clean.</h2></div>
+          <p>Four simple services.<br>Choose one when you book.</p>
+        </div>
+        <div id="service-cards" class="service-grid" aria-live="polite">
+          <div class="service-loading">Loading wash services…</div>
+        </div>
+        <p id="service-error" class="inline-error" role="status"></p>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <a class="site-brand" href="/"><span class="site-brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 19.5 9.2 13a3 3 0 0 1 2.8-2h8a3 3 0 0 1 2.8 2l2.2 6.5M5.5 19.5h21v6h-21zM9 25.5v2m14-2v2M10 15h12"/></svg></span><span>wash<span>flow</span></span></a>
+      <span>Good care for the miles ahead.</span>
+    </footer>
+    <script src="home.js"></script>
+  </body>
+</html>
